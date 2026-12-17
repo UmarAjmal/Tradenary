@@ -1,0 +1,38 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+core/.env
+core/.env.*
+!core/.env.example
+
+# Firebase / push — real credentials only on server (upload via admin panel)
+assets/admin/push_config.json
+assets/admin/push_config.local.json
+
+# Agent / local tooling (optional one-offs)
+_agent_git_run.php
+_agent_git_log.txt
+_push_github.bat
+
+# Laravel / ViserLab (core) — runtime & caches
+core/storage/framework/cache/data/**
+core/storage/framework/sessions/**
+core/storage/framework/views/**
+core/storage/logs/**
+!core/storage/**/.gitignore
+
+core/bootstrap/cache/*
+!core/bootstrap/cache/.gitignore
+
+# Node (if used in core)
+core/node_modules/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+Desktop.ini
+
+# Note: core/vendor is intentionally NOT ignored (ViserLab ships vendor).
